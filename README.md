@@ -1,134 +1,61 @@
-# Decksray MTG Recognition
+# MTG Recognition
 
-## Run with Docker
-Run the MTG Recognition Streamlit app locally with Docker Compose.
+Take a photo of your Magic: The Gathering cards and find each card's exact printing: the set, collector number and art, not just the name. This repo is a prototype of the recognition engine, with a simple web app on top to try it: it runs on your own computer from one Docker command and handles several cards in one photo.
 
-### Prerequisites
-- Install Docker Engine: <https://docs.docker.com/engine/install/>
-- Confirm Docker is running:
-```bash
-docker --version
-```
+![Uploading a photo of four cards and browsing each card's matched printing](docs/assets/demo.gif)
 
-### Quick Start
+- **Every printing.** All 115,000+ printings, double-faced cards included.
+- **Several cards per photo.** Each card in the photo is found and recognised on its own.
+- **Runs locally.** Your photos are recognised on your computer and never uploaded; only the card pictures in the results are loaded from Scryfall.
+- **One command.** Only Docker is needed; the image runs on `linux/amd64` and `linux/arm64`.
 
-#### 1. Clone the repository
+## Run it
 
-HTTPS (recommended):
-```bash
-git clone https://github.com/raadon96/MTG-Recognition.git
-```
+1. Install Docker: [Docker Desktop](https://docs.docker.com/desktop/) on Windows and macOS, [Docker Engine](https://docs.docker.com/engine/install/) on Linux.
+2. Run:
 
-SSH (if your SSH keys are configured):
-```bash
-git clone git@github.com:raadon96/MTG-Recognition.git
-```
+   ```bash
+   docker run --rm -p 8501:8501 ghcr.io/raadon96/mtg-recognition:latest
+   ```
 
-#### 2. Enter the project directory
+3. Open <http://localhost:8501>.
 
-```bash
-cd MTG-Recognition/
-```
+- The first run downloads the image: about 450 MB, or 410 MB on `linux/arm64`.
+- To keep one version, replace `latest` with a release number such as `0.11.0` (see [Releases](https://github.com/raadon96/MTG-Recognition/releases)).
+- To stop it, press `Ctrl+C` in the terminal.
+- To use more CPU threads, add `-e THREAD_COUNT=8` before the image name (the default is 4).
 
-#### 3. Build and run with Docker Compose
+## New sets
 
-First run (build image + start app):
-```bash
-docker compose up --build
-```
-
-Next runs (start app without rebuild):
-```bash
-docker compose up
-```
-
-#### 4. Open the app
-
-Open in your browser:
-```text
-http://localhost:8501
-```
-
-### Notes
-
-- The first startup may take longer while models and services initialize.
-- The container runs as a non-root user and includes a Docker healthcheck.
-- Press `Ctrl+C` to stop when running in the foreground.
-
-### Useful Commands
-
-View live logs:
-```bash
-docker compose logs -f
-```
-
-Run in background (detached):
-```bash
-docker compose up -d
-```
-
-Stop and remove containers/network:
-```bash
-docker compose down
-```
-
-Stop and also remove volumes (forces model re-download next run):
-```bash
-docker compose down -v
-```
----
----
-
-## Setup for Development
-Setup project locally for development.
-
-### Quick Start
-
-#### 1. Install uv
-Install uv, see [installation guide](https://docs.astral.sh/uv/getting-started/installation/).
-
-#### 2. cd into repository
-```bash
-cd MTG-Recognition/
-```
-
-#### 3. Install dependencies
-```bash
-uv sync --dev
-```
-
-#### 4. Activate virtual environment
-```bash
-source .venv/bin/activate
-```
-
-#### 5. Check the reference data
+Each release knows the sets that were out when it was built. Cards from newer sets aren't recognised until a later release, which you get by pulling the image again:
 
 ```bash
-mtg reference status
+docker pull ghcr.io/raadon96/mtg-recognition:latest
 ```
-The catalog (`data/reference/catalog.sqlite`), which holds each printing's pHash, is committed to git, so recognition works right after cloning. `mtg reference status` shows the MTGJSON release it was built from, how many printings have no pHash, the reference images on disk and the latest MTGJSON release, then whether the catalog is the latest release: up to date, outdated (with the command to run), or unknown when MTGJSON can't be reached.
 
-**Optional — download the reference images:**
-```bash
-mtg reference download-images
-```
-Recognition doesn't need the reference images, only the pHashes in the catalog. To look at them, for example to compare a card image with its candidates' reference images while debugging matching, this downloads the images missing from `data/reference/images/` for the printings in the committed catalog (about 116k images and 12 GB on a first run). It changes nothing else: it doesn't download MTGJSON, rebuild the catalog or compute pHashes. Failed downloads are written to `data/reference/download_errors.log`, which is removed when a run has none; `mtg reference update` and `mtg reference build` keep their own log, `data/reference/image_errors.log`, and this command leaves it as it is. Running it again downloads only what is still missing.
+## Contributing
 
-**Maintainers only — build the reference data from a new MTGJSON release:**
-```bash
-mtg reference update
-```
-This downloads the MTGJSON AllPrintings database (kept in `data/reference/mtgjson/`), rebuilds the catalog, downloads the reference card images it needs that are missing from `data/reference/images/` (about 116k images and 12 GB, a local cache used only to compute the pHashes), then computes the pHashes. A printing already in the previous catalog keeps its pHash when its image URL is unchanged, so only new printings and printings with a new image URL are downloaded and hashed. It does nothing when the catalog already is the latest release.
+To work on the code, run the benchmark or build the image yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Maintainers only — rebuild the catalog's own MTGJSON release:**
-```bash
-mtg reference build
-```
-When the code that builds the catalog changes but the MTGJSON release doesn't, this rebuilds the catalog from the release it already is, and never changes which release that is. It uses the AllPrintings on disk when it is that release, without reaching MTGJSON; otherwise it downloads AllPrintings, which works only while that release is still MTGJSON's latest (MTGJSON publishes no older release), and fails otherwise, telling you to run `mtg reference update`. pHashes are reused as for `update`. `--no-cache` reuses nothing: it downloads AllPrintings and every image again and recomputes every pHash, for example after Scryfall replaces a preview image under the same URL.
+## License
 
-#### 6. Run Streamlit app
+Copyright (C) 2026 raadon96
 
-```bash
-uv run mtg app
-```
+MTG Recognition is licensed under [AGPL-3.0-only](LICENSE).
+
+The image ships these models; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds their full notices.
+
+| Model | Used for | Licence |
+|---|---|---|
+| YOLOE-11s | Finding the cards in a photo | AGPL-3.0 |
+| silueta | Finding the cards when YOLOE-11s finds none | Taken as Apache-2.0; its source states none |
+| PP-OCRv5_mobile_det | Finding the text on a card | Apache-2.0 |
+| PP-OCRv6_tiny_rec | Reading the text on a card | Apache-2.0 |
+
+Card data from [MTGJSON](https://mtgjson.com) (MIT).
+
+Card images and links from [Scryfall](https://scryfall.com); not produced by or endorsed by Scryfall.
+
+MTG-Recognition is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
+
+The app is free and stays free.
