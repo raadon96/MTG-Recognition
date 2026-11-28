@@ -29,6 +29,22 @@ The `merge` argument counts as the user having already said "merge": don't ask a
 Feature PRs go into `dev` and are squash-merged, with GitHub's default commit message: the PR title followed by `(#<pr>)`.
 
 1. Write the PR body: if `mattpocock-skills:pr` is in the available skills, call the Skill tool with it and follow it. When there is an issue, start the body with `Closes #<issue>` and a blank line.
+
+   If the issue has checkboxes under its acceptance criteria (`gh issue view <issue> --json body --jq .body`), end the body with an `## Acceptance criteria` section; with no checkboxes, leave the section out.
+   - Copy each checkbox from the issue, word for word.
+   - Tick a box when you can name its evidence: a test, a CI check, or a command from this session and its output. Put the evidence after the box text, following a colon.
+   - Leave the other boxes unticked, each followed by the reason, such as "checked after the next release" or "needs the maintainer".
+   - Judge each box against the code as it is now, after any fixes made after `/code-review`; the `/code-review` Spec report describes the code before those fixes.
+
+   For example, for an issue with three boxes:
+
+   ```
+   ## Acceptance criteria
+
+   - [x] `mtg recognize` prints the set code: test_prints_set_code in tests/unit/test_recognize.py
+   - [x] The benchmark gives the same results: `mtg benchmark run` passes
+   - [ ] The published Docker image prints the set code: checked after the next release
+   ```
 2. Open the PR against `dev`: always pass `gh pr create --base dev`.
    - Title: a conventional commit, `<type>: <summary> (#<issue>)`, where `<type>` is the branch's type (`fix/211-…` → `fix`), or a Conventional Commits type if the branch has none, and `<issue>` is the issue the PR closes; without an issue, the title ends at the summary.
    - For example: `fix: read the collector number from the right crop (#42)`, or `chore: write the PR body with the pr skill in /ship`.
@@ -36,7 +52,11 @@ Feature PRs go into `dev` and are squash-merged, with GitHub's default commit me
 4. `gh pr merge <pr> --squash`
 5. `git switch dev && git pull`
 6. Delete the branch: `git push origin --delete <branch>`, then `git branch -D <branch>` (`-D` because git doesn't recognize a squash-merged branch as merged). If the branch is checked out in a worktree, run `git worktree remove <path>` first.
-7. If the branch name has an issue number, close the issue: `gh issue close <issue> --comment "Done in #<pr>."` GitHub only closes issues for merges into `main`. If the PR body says the work is partial, leave the issue open and tell the user.
+7. If the branch name has an issue number, update the issue. GitHub only closes issues for merges into `main`.
+   - If the issue has no checkboxes, close it: `gh issue close <issue> --comment "Done in #<pr>."`
+   - Otherwise, tick on the issue each box the PR body's `## Acceptance criteria` section ticks: in the issue body, change `- [ ]` to `- [x]` on those lines only, and leave every other line as it is. Write the body to a file and run `gh issue edit <issue> --body-file <file>`.
+   - If every box on the issue is now ticked, close it: `gh issue close <issue> --comment "Done in #<pr>."`
+   - If any box is still unticked, leave the issue open, and tell the user which boxes remain and why, for example: "#300 stays open: 'The published Docker image prints the set code' is checked after the next release."
 
 ## Releases
 
