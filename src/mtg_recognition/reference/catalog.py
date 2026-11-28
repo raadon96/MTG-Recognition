@@ -171,7 +171,7 @@ class CatalogPrinting(
     #     {"extend_existing": True},  # Table Options
     #     Index("number", "baseSetSize"),  # Composite Index
     # )
-    uuid: str = Field(primary_key=True, index=True)
+    uuid: str = Field(primary_key=True)
     name: str = Field(default=None, index=False)
     # the large name on the card, when it isn't the card name
     flavorName: str | None = Field(default=None)
