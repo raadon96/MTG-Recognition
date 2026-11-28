@@ -131,4 +131,6 @@ uv run mtg benchmark update-baseline # copy output/benchmark/latest.json onto da
 
 The benchmark and scratch images are DVC-tracked on Google Drive; setup: `CONTRIBUTING.md`; adding images and the remote: `docs/guides/dataset-maintenance.md`.
 
+To record the README's demo GIF (`docs/assets/demo.gif`) again: `docs/guides/demo-gif.md`.
+
 `data/reference/catalog.sqlite` (each printing's details and pHash, and the MTGJSON version) is committed; change it only through `mtg reference update` or `mtg reference build`. `data/benchmark-baseline.json` is committed; change it only through `mtg benchmark update-baseline`.
