@@ -45,10 +45,10 @@ MTG Recognition is licensed under [AGPL-3.0-only](LICENSE).
 
 The image ships these models; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds their full notices.
 
-| Model | Used for | Licence |
+| Model | Used for | License |
 |---|---|---|
 | YOLOE-11s | Finding the cards in a photo | AGPL-3.0 |
-| silueta | Finding the cards when YOLOE-11s finds none | Taken as Apache-2.0; its source states none |
+| silueta | Finding the cards when the other ways find none | Taken as Apache-2.0; its source states none |
 | PP-OCRv5_mobile_det | Finding the text on a card | Apache-2.0 |
 | PP-OCRv6_tiny_rec | Reading the text on a card | Apache-2.0 |
 
