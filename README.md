@@ -54,7 +54,7 @@ The image ships these models; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) h
 
 Card data from [MTGJSON](https://mtgjson.com) (MIT).
 
-Card images and links from [Scryfall](https://scryfall.com); not produced by or endorsed by Scryfall.
+Reference images and links from [Scryfall](https://scryfall.com); not produced by or endorsed by Scryfall.
 
 MTG-Recognition is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
 
