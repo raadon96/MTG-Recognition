@@ -60,7 +60,7 @@ class Settings(BaseSettings):
         return self.MODELS_DIR / "ocr" / "prod" / "PP-OCRv6_tiny_rec"
 
     @model_validator(mode="after")
-    def _apply_third_party_env_vars(self) -> "Settings":
+    def _apply_third_party_env_vars(self) -> Settings:
         """Push third-party vars to os.environ so libraries read them at import time."""
         # numba (through rembg) reads its thread count once, when it is first
         # imported. It ignores OMP_NUM_THREADS, even when it runs on OpenMP.

@@ -251,7 +251,7 @@ def _write_catalog(root) -> None:
     # SQLModel sets __table__ on table models at runtime but doesn't declare it
     SQLModel.metadata.create_all(
         engine,
-        tables=[CatalogPrinting.__table__],  # ty: ignore[unresolved-attribute]
+        tables=[CatalogPrinting.__table__],  # ty: ignore[missing-attribute]
     )
     with Session(engine) as session:
         session.add_all(
