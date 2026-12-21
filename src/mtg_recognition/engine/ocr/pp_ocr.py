@@ -168,11 +168,11 @@ def quads_from_text_map(
         distance = cv2.contourArea(points) * _UNCLIP_RATIO / cv2.arcLength(points, True)
         # pyclipper's names come from a star import of its extension, which ty
         # can't see
-        offset = pyclipper.PyclipperOffset()  # ty: ignore[unresolved-attribute]
+        offset = pyclipper.PyclipperOffset()  # ty: ignore[missing-attribute]
         offset.AddPath(
             points,
-            pyclipper.JT_ROUND,  # ty: ignore[unresolved-attribute]
-            pyclipper.ET_CLOSEDPOLYGON,  # ty: ignore[unresolved-attribute]
+            pyclipper.JT_ROUND,  # ty: ignore[missing-attribute]
+            pyclipper.ET_CLOSEDPOLYGON,  # ty: ignore[missing-attribute]
         )
         grown = np.array(offset.Execute(distance)).reshape(-1, 1, 2)
         quad, short_side = _min_area_quad(grown)
