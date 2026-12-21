@@ -15,7 +15,7 @@ class ReferenceData:
     root: Path
 
     @classmethod
-    def default(cls) -> "ReferenceData":
+    def default(cls) -> ReferenceData:
         return cls(settings.DATA_DIR / "reference")
 
     @property

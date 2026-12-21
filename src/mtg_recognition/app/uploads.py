@@ -95,7 +95,7 @@ def upload_results(
     # failing the whole upload.
     try:
         query_image_jpeg = _encode_query_image(data)
-    except (OSError, Image.DecompressionBombError):
+    except OSError, Image.DecompressionBombError:
         query_image_jpeg = None
 
     if recognition.error is not None:

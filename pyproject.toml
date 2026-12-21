@@ -7,7 +7,7 @@ license = "AGPL-3.0-only"
 authors = [
     { name = "raadon96", email = "adnen.boumessouer@gmail.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "ijson>=3.4.0.post0",
     "imagehash>=4.3.2",
@@ -19,7 +19,7 @@ dependencies = [
     "opencv-python-headless==4.10.0.84",
     "onnxruntime>=1.23.2",
     "pyclipper>=1.4.0",
-    "pyyaml>=6.0.2",
+    "pyyaml>=6.0.5",
     "rapidfuzz>=3.14.3",
     "rich>=14.3.2",
     "streamlit>=1.67.0",
@@ -43,8 +43,8 @@ dev = [
     "pyarrow>=22.0.0",
     "ipyplot>=1.1.2",
     "dvc[gdrive]>=3.67.1",
-    "ty>=0.0.89",
-    "ruff>=0.17.1",
+    "ty>=1.5.0",
+    "ruff>=0.17.8",
     "pytest>=9.1.1",
     "import-linter>=2.15",
     "pre-commit>=4.7.0",
@@ -134,7 +134,6 @@ forbidden_modules = ["click"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

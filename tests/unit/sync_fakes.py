@@ -98,10 +98,10 @@ def write_allprintings(path: Path, version: str, rows: list[SQLModel]) -> None:
     SQLModel.metadata.create_all(
         engine,
         tables=[
-            Cards.__table__,  # ty: ignore[unresolved-attribute]
-            CardIdentifiers.__table__,  # ty: ignore[unresolved-attribute]
-            Sets.__table__,  # ty: ignore[unresolved-attribute]
-            Meta.__table__,  # ty: ignore[unresolved-attribute]
+            Cards.__table__,  # ty: ignore[missing-attribute]
+            CardIdentifiers.__table__,  # ty: ignore[missing-attribute]
+            Sets.__table__,  # ty: ignore[missing-attribute]
+            Meta.__table__,  # ty: ignore[missing-attribute]
         ],
     )
     with Session(engine) as session:

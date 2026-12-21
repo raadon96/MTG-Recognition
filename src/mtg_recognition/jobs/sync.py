@@ -122,8 +122,8 @@ def build_catalog(allprintings_path: Path, catalog_path: Path) -> str:
         SQLModel.metadata.create_all(
             dest_engine,
             tables=[
-                CatalogPrinting.__table__,  # ty: ignore[unresolved-attribute]
-                CatalogMeta.__table__,  # ty: ignore[unresolved-attribute]
+                CatalogPrinting.__table__,  # ty: ignore[missing-attribute]
+                CatalogMeta.__table__,  # ty: ignore[missing-attribute]
             ],
         )
         with (
@@ -655,7 +655,7 @@ def _write_phashes(catalog_path: Path, phashes: dict[str, bytes]) -> None:
     try:
         # SQLModel sets __table__ on table models at runtime but doesn't
         # declare it on the class.
-        table = CatalogPrinting.__table__  # ty: ignore[unresolved-attribute]
+        table = CatalogPrinting.__table__  # ty: ignore[missing-attribute]
         statement = (
             table.update()
             .where(table.c.uuid == bindparam("printing"))
@@ -676,7 +676,7 @@ def status(reference: ReferenceData, client: httpx.Client) -> Status:
     """
     try:
         latest = fetch_latest_version(client)
-    except (httpx.HTTPError, ValueError, KeyError):  # offline or a malformed reply
+    except httpx.HTTPError, ValueError, KeyError:  # offline or a malformed reply
         latest = None
     version = catalog_version(reference.catalog_path)
     urls = read_image_urls(reference.catalog_path)
