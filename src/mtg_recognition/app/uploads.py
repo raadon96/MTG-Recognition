@@ -168,9 +168,8 @@ def export_bytes(results: list[UploadResult], export_format: str) -> bytes:
                 return table.to_csv(index=False).encode()
             case "Excel":
                 buffer = io.BytesIO()
-                # pandas' stub types reject BytesIO, which to_excel accepts.
                 table.to_excel(
-                    buffer,  # ty: ignore[invalid-argument-type]
+                    buffer,
                     index=False,
                     sheet_name="Results",
                     engine="openpyxl",
